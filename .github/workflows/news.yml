@@ -1,0 +1,25 @@
+name: News
+
+# Adds newly matched Cloudflare announcements from garysassano/news-archive to
+# news/<topic>.md through the archive's shared inbox workflow.
+on:
+  schedule:
+    - cron: "38 5 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: news
+
+permissions:
+  contents: read
+
+jobs:
+  inbox:
+    name: Inbox
+    uses: garysassano/news-archive/.github/workflows/inbox.yml@9585e32a2091fc0ef57c04406d518c9f2cdd8ebc # main
+    permissions:
+      contents: write
+      issues: write
+    with:
+      news-dir: news
+      tracking-issue: Cloudflare announcements triage

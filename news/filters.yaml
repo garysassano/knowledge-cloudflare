@@ -1,0 +1,59 @@
+# Cloudflare announcement filters, one per topic inbox news/<topic>.md.
+#
+# A post from garysassano/news-archive matches a topic when:
+#   date >= min_date (if set)
+#   AND (any tag in tags OR title matches title OR text matches body)
+#   AND NOT (title matches title_exclude)
+#
+# The keys are described in garysassano/news-archive inbox/README.md.
+
+mcp:
+  sources:
+    - cloudflare-changelog
+  min_date: "2025-04-01"
+  docs_dir: topics/mcp
+  link_label: Changelog
+  blog_host_pattern: "^https?://blog\\.cloudflare\\.com/"
+  title:
+    - "\\bMCP\\b"
+    - "Model Context Protocol"
+    - "WebMCP"
+    - "Workers OAuth Provider"
+  body:
+    - "\\bMCP\\b"
+    - "Model Context Protocol"
+    - "mcp\\.cloudflare\\.com"
+    - "McpAgent"
+    - "workers-oauth-provider"
+  title_exclude:
+    - "^Cloudflare Fundamentals, SDK -"
+    - "^SDK, Go SDK -"
+
+agents-sdk:
+  sources:
+    - cloudflare-changelog
+  min_date: "2025-02-01"
+  docs_dir: topics/agents-sdk
+  link_label: Changelog
+  blog_host_pattern: "^https?://blog\\.cloudflare\\.com/"
+  tags:
+    - Agents
+  title:
+    - "Agents SDK"
+    - "@cloudflare/computer"
+    - "@cloudflare/sandbox"
+    - "@cloudflare/codemode"
+    - "Code Sandboxes"
+    - "Sandbox SDK"
+    - "Pi Durable|PiHarness|Pi 1\\."
+    - "OpenCodeHarness|OpenCode 2\\."
+    - "Codex agent loop"
+    - "Nanocode"
+  body:
+    - "Agents SDK"
+    - "@cloudflare/computer"
+    - "@cloudflare/sandbox"
+    - "@cloudflare/codemode"
+    - "@cloudflare/think"
+    - "cloudflare/agents"
+  title_exclude: []
